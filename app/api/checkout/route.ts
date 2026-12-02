@@ -9,8 +9,15 @@ interface CartItem {
 }
 
 function getBaseUrl(req: NextRequest) {
-  const envUrl = process.env.NEXT_PUBLIC_APP_URL;
+  // Explicit env override first (set NEXT_PUBLIC_APP_URL or NEXT_PUBLIC_URL in production)
+  const envUrl =
+    process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_URL;
   if (envUrl) return envUrl.replace(/\/$/, "");
+  // On Vercel, derive the real deployment URL from forwarded headers so
+  // return_url/notify_url are always https and never localhost.
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  const proto = req.headers.get("x-forwarded-proto") || "https";
+  if (host) return `${proto}://${host}`;
   const origin = req.headers.get("origin");
   if (origin) return origin.replace(/\/$/, "");
   return "http://localhost:3000";

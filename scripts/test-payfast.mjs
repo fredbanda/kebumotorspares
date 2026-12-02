@@ -14,7 +14,6 @@ function enc(v) {
 }
 function sign(data, pass) {
   const str = Object.keys(data)
-    .sort()
     .map((k) => `${k}=${enc(data[k])}`)
     .join("&");
   const s = pass ? `${str}&passphrase=${enc(pass)}` : str;

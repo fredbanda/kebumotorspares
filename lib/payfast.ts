@@ -35,7 +35,6 @@ export function buildPayFastSignature(
 ) {
   const pfOutput = Object.keys(data)
     .filter((key) => data[key] !== undefined && data[key] !== "" && key !== "signature")
-    .sort()
     .map((key) => `${key}=${encodePayFastValue(String(data[key]))}`)
     .join("&");
 

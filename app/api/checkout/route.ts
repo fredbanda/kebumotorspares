@@ -106,7 +106,6 @@ export async function POST(req: NextRequest) {
       m_payment_id: order.id,
       amount: total.toFixed(2),
       item_name: `Kebu Motor Spares Order ${order.id.slice(0, 8)}`,
-      item_description: `${cart.length} item(s)`,
       custom_str1: order.id,
     };
 
